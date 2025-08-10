@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minted Games — Rank New & Old Indie Gems</title>
+  <meta name="description" content="Minted Games: community-powered rankings for new and classic indie games. Vote, comment, and tag games with @mentions." />
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Minted Games home">
+      <img src="logo.svg" alt="" class="logo" width="40" height="40" />
+      <h1 class="title">Minted Games</h1>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu" class="menu">
+        <li><a href="#home" data-route>Home</a></li>
+        <li><a href="#browse" data-route>Browse</a></li>
+        <li><a href="#faq" data-route>FAQ</a></li>
+        <li><a href="#about" data-route>About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- Home -->
+    <section id="home" class="view active" role="region" aria-labelledby="home-heading">
+      <div class="hero">
+        <h2 id="home-heading">Rank New & Old Indie Gems</h2>
+        <p>Upvote the sleepers. Downvote the overhyped. Comment your hottest takes and <strong>@tag</strong> any game to loop it into the discourse.</p>
+        <a class="cta" href="#browse" data-route>Start Browsing</a>
+      </div>
+
+      <div class="featured">
+        <h3>Trending Picks</h3>
+        <div id="featured-list" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Browse -->
+    <section id="browse" class="view" role="region" aria-labelledby="browse-heading">
+      <h2 id="browse-heading">Browse Games</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search indie titles…" aria-label="Search games" />
+        <select id="sort">
+          <option value="score">Sort by Score</option>
+          <option value="upvotes">Sort by Upvotes</option>
+          <option value="year">Sort by Year</option>
+          <option value="title">Sort by Title</option>
+        </select>
+        <button id="clear-filters" class="secondary" title="Clear search and filters">Clear</button>
+      </div>
+      <div id="game-list" class="grid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="view" role="region" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <details>
+        <summary>How do votes work?</summary>
+        <p>Each user can upvote or downvote a game. Change your mind anytime—your latest vote is what counts. We store votes in your browser.</p>
+      </details>
+      <details>
+        <summary>How do comments &amp; @tags work?</summary>
+        <p>Write a comment and type <code>@</code> to search titles. Pick one to insert a tag. Submitting turns <code>@tags</code> into clickable filters.</p>
+      </details>
+      <details>
+        <summary>Is this real-time or server-backed?</summary>
+        <p>This demo runs 100% in your browser. In production, you’d plug in a backend for auth, moderation, and global leaderboards.</p>
+      </details>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="view" role="region" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Us</h2>
+      <p><strong>Minted Games</strong> is a community-first indie hub. We celebrate studio grit, weird mechanics, pixel poetry, and the courage to ship.</p>
+      <p>This sample app is front-end only: vanilla HTML/CSS/JS with localStorage. Extend it with your favorite stack for the full send.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Minted Games. Built with love for indie devs and players.</p>
+  </footer>
+
+  <template id="game-card-template">
+    <article class="card" data-game-id="">
+      <header class="card-head">
+        <div class="card-titles">
+          <h3 class="card-title"></h3>
+          <p class="card-meta"></p>
+        </div>
+        <div class="vote-wrap">
+          <button class="btn-vote up" aria-pressed="false" title="Thumbs up" aria-label="Thumbs up">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M2 21h4V9H2v12zM22 9h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L15 2 8.59 8.41C8.22 8.78 8 9.3 8 9.83V19c0 1.1.9 2 2 2h7c.82 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V11c0-1.1-.9-2-2-2z"></path>
+            </svg>
+          </button>
+          <output class="score" aria-live="polite" aria-atomic="true">0</output>
+          <button class="btn-vote down" aria-pressed="false" title="Thumbs down" aria-label="Thumbs down">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M15 3H8c-1.1 0-2 .9-2 2v9.17c0 .53.21 1.05.59 1.41L15 22l1.2-1.2c.27-.27.44-.65.44-1.06l-.03-.32L15.69 15H22c1.1 0 2-.9 2-2v-1.99c0-.26-.05-.5-.14-.73L20.84 3.22A2 2 0 0 0 19 2h-2a2 2 0 0 0-2 1zM2 3h4v12H2V3z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <ul class="tags"></ul>
+
+      <section class="comments">
+        <h4>Comments</h4>
+        <ul class="comment-list"></ul>
+        <form class="comment-form" autocomplete="off">
+          <label class="visually-hidden" for="">Add a comment</label>
+          <div class="mention-wrap">
+            <textarea class="comment-input" rows="2" placeholder="Share your thoughts… Use @ to tag a game"></textarea>
+            <div class="mention-suggest" role="listbox" aria-label="Game suggestions"></div>
+          </div>
+          <button class="btn primary">Post</button>
+        </form>
+      </section>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

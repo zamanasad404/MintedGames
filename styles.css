@@ -1,0 +1,150 @@
+/* Minted Games — styles.css */
+:root{
+  --bg: #0c0f13;
+  --panel: #11161d;
+  --muted: #7b8794;
+  --text: #e6edf3;
+  --accent: #7af3c5;
+  --accent-2:#a6f0ff;
+  --ring: rgba(122,243,197,0.4);
+  --card: #131a22;
+  --border: #22303d;
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box }
+html, body { height: 100% }
+body{
+  margin:0;
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(122,243,197,.08), transparent),
+              radial-gradient(1200px 600px at 120% 10%, rgba(166,240,255,.06), transparent),
+              var(--bg);
+}
+
+/* Layout */
+.site-header{
+  position: sticky; top:0; z-index:10;
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border-bottom: 1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding: .5rem 1rem;
+}
+.brand{ display:flex; align-items:center; gap:.6rem; color:inherit; text-decoration:none }
+.logo{ display:block; inline-size:40px; block-size:40px }
+.title{ font-size:1.25rem; margin:0 }
+
+.nav-toggle{ display:none; background:none; border:1px solid var(--border); border-radius:12px; padding:.35rem .5rem; color:var(--text) }
+.menu{ list-style:none; display:flex; gap:.6rem; margin:0; padding:0 }
+.menu a{ display:block; padding:.5rem .75rem; border:1px solid transparent; border-radius:999px; text-decoration:none; color:var(--text) }
+.menu a:hover, .menu a[aria-current="page"]{ border-color:var(--border); background:var(--panel) }
+
+@media (max-width: 720px){
+  .nav-toggle{ display:inline-block }
+  .menu{ position:absolute; right:1rem; top:3.25rem; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:.5rem; display:none }
+  .menu.open{ display:flex }
+}
+
+main{ padding: 1.25rem; max-width: 1100px; margin: 0 auto }
+.view{ display:none }
+.view.active{ display:block }
+
+.hero{
+  margin: 1rem 0 2rem;
+  padding: 1.25rem 1.25rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h2{ margin-top:.25rem }
+.cta{ display:inline-block; margin-top:.5rem; background: var(--accent); color:#05261a; text-decoration:none; padding:.6rem 1rem; border-radius: 999px; font-weight:700 }
+.cta:hover{ filter: brightness(0.95) }
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: .9rem;
+  display:flex; flex-direction:column; gap:.75rem;
+}
+.card-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem }
+.card-title{ margin:0 }
+.card-meta{ margin:.15rem 0 0; color: var(--muted); font-size:.9rem }
+.vote-wrap{ display:flex; align-items:center; gap:.5rem }
+.btn-vote{
+  display:inline-grid; place-items:center;
+  border:1px solid var(--border);
+  background: var(--panel);
+  border-radius: 12px; padding:.25rem;
+  cursor:pointer; transition: transform .05s ease;
+}
+.btn-vote[aria-pressed="true"].up{ outline:2px solid var(--ring); background: color-mix(in srgb, var(--accent) 18%, var(--panel)) }
+.btn-vote[aria-pressed="true"].down{ outline:2px solid rgba(255,99,132,.25); background: color-mix(in srgb, #ff6384 12%, var(--panel)) }
+.btn-vote:active{ transform: scale(.96) }
+.score{ min-inline-size: 2.5ch; text-align:center; font-weight:700 }
+
+.tags{ display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none }
+.tags li{ background: #0e2430; border:1px solid var(--border); padding:.2rem .5rem; border-radius: 999px; font-size:.85rem; color: var(--accent-2) }
+.tags li a{ color: inherit; text-decoration:none }
+
+.toolbar{
+  display:flex; gap:.6rem; align-items:center; flex-wrap:wrap;
+  margin-bottom: .75rem;
+}
+input[type="search"], select{
+  background: var(--panel);
+  color: var(--text);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  padding:.6rem .75rem;
+}
+button.btn, .secondary{
+  border:1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  padding:.6rem .8rem;
+  cursor:pointer;
+}
+button.primary{ background: var(--accent); color:#05261a; border-color: transparent; font-weight:700 }
+button.primary:hover{ filter: brightness(.95) }
+
+.comments{ border-top:1px dashed var(--border); padding-top:.5rem }
+.comment-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.5rem }
+.comment{ background: #0f151d; border:1px solid var(--border); border-radius:12px; padding:.5rem .6rem }
+.comment time{ color: var(--muted); font-size:.8rem }
+
+.mention-wrap{ position:relative }
+.comment-input{
+  width:100%; resize:vertical;
+  background: var(--panel); color: var(--text);
+  border:1px solid var(--border); border-radius:12px; padding:.5rem .6rem;
+}
+.mention-suggest{
+  position:absolute; left:.25rem; right:.25rem; bottom: calc(100% + .25rem);
+  background: var(--panel); border:1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow); display:none; max-height:200px; overflow:auto;
+}
+.mention-suggest.open{ display:block }
+.mention-item{ padding:.45rem .6rem; cursor:pointer }
+.mention-item[aria-selected="true"], .mention-item:hover{ background: #0e2430 }
+
+.visually-hidden{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;
+}
+
+.site-footer{
+  padding: 2rem 1rem; text-align:center; color: var(--muted);
+  border-top: 1px solid var(--border);
+}

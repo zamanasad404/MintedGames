@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7AF3C5"/>
+      <stop offset="1" stop-color="#A6F0FF"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="24" ry="24" fill="#0c0f13"/>
+  <g filter="url(#glow)">
+    <path d="M36 76c0-18 14-32 32-32h24v16H68c-8.8 0-16 7.2-16 16v8H36v-8z" fill="url(#g)"/>
+    <circle cx="92" cy="48" r="10" fill="url(#g)"/>
+    <path d="M28 92h72v8H28z" fill="#22303d"/>
+  </g>
+  <text x="64" y="106" text-anchor="middle" font-family="Inter, system-ui, Arial" font-size="16" fill="#e6edf3">Minted</text>
+</svg>
